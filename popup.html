@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Veil</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Veil</h1>
+      <p id="status">Loading</p>
+    </div>
+    <label class="switch"><input type="checkbox" data-key="enabled" aria-label="Protection"><span></span></label>
+  </header>
+
+  <nav>
+    <button data-tab="home" class="on">Home</button>
+    <button data-tab="block">Blocking</button>
+    <button data-tab="privacy">Privacy</button>
+    <button data-tab="activity">Activity</button>
+    <button data-tab="lists">Lists</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <section id="home" class="on">
+      <div class="hero">
+        <strong id="tabCount">0</strong>
+        <span>third-party trackers blocked on this page</span>
+      </div>
+      <div class="grid">
+        <div class="stat"><strong id="today">0</strong><span>Today</span></div>
+        <div class="stat"><strong id="total">0</strong><span>All time</span></div>
+        <div class="stat"><strong id="cleaned">0</strong><span>Links cleaned</span></div>
+      </div>
+      <div class="card">
+        <div><b id="siteName">This site</b><small id="siteNote">Protection applies here</small></div>
+        <button id="siteToggle" class="btn">Pause on site</button>
+      </div>
+      <div class="card">
+        <div><b>Snooze</b><small>Turn everything off for a while</small></div>
+        <div class="row">
+          <button class="btn" data-pause="5">5m</button>
+          <button class="btn" data-pause="30">30m</button>
+          <button class="btn" data-pause="60">1h</button>
+        </div>
+      </div>
+      <button id="resume" class="btn wide" hidden>Resume protection now</button>
+      <div class="card">
+        <div><b>Forget this site</b><small>Delete its cookies and storage</small></div>
+        <button id="forget" class="btn">Clear</button>
+      </div>
+    </section>
+
+    <section id="block"></section>
+    <section id="privacy"></section>
+
+    <section id="activity">
+      <h2>Last 7 days</h2>
+      <div id="chart"></div>
+      <h2>By category</h2>
+      <ul id="categories"></ul>
+      <h2>Top trackers</h2>
+      <ul id="top"></ul>
+      <h2>Recent blocks</h2>
+      <ul id="log"></ul>
+    </section>
+
+    <section id="lists"></section>
+
+    <section id="settings">
+      <div class="card">
+        <div><b>Badge counter</b><small>Show the count on the toolbar icon</small></div>
+        <label class="switch"><input type="checkbox" data-key="badge" aria-label="Badge counter"><span></span></label>
+      </div>
+      <div class="card">
+        <div><b>Theme</b><small>Dark or light</small></div>
+        <button id="theme" class="btn">Switch</button>
+      </div>
+      <div class="card">
+        <div><b>Backup</b><small>Save or restore your settings</small></div>
+        <div class="row">
+          <button id="export" class="btn">Export</button>
+          <button id="import" class="btn">Import</button>
+        </div>
+      </div>
+      <textarea id="backup" rows="6" placeholder="Exported settings appear here. Paste a backup and press Import."></textarea>
+      <div class="card">
+        <div><b>Statistics</b><small>Erase counters and activity log</small></div>
+        <button id="reset" class="btn">Reset</button>
+      </div>
+      <p class="note">All data stays on this device.</p>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

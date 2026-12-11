@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Veil Tracker Blocker",
+  "version": "1.0.0",
+  "description": "Blocks third-party advertising, analytics and cross-site trackers.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "privacy",
+    "alarms",
+    "scripting",
+    "webNavigation",
+    "activeTab",
+    "browsingData"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
