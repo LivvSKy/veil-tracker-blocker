@@ -28,18 +28,6 @@ Requires Chrome 111 or newer.
 ## Limitations
 
 - The blocklist in `trackers.js` is a curated starter list, much smaller than lists such as EasyPrivacy. Add domains there or in the Lists tab.
-- Counters use `declarativeNetRequest.onRuleMatchedDebug`, which Chrome only provides to unpacked extensions. A Web Store build would still block, but would not count.
 - Pausing a site stops request blocking there. Browser-wide settings, such as third-party cookie blocking, stay on.
 - Blocking can break some pages. Pause the site if that happens.
 - This extension reduces tracking but does not make you anonymous. It does not hide your IP address from websites.
-
-## Project structure
-
-```
-manifest.json   Extension configuration
-background.js   Blocking rules, privacy settings, statistics
-trackers.js     Tracker domains and URL parameters
-gpc.js          Global Privacy Control page signal
-popup.*         User interface
-icons/          Toolbar icons
-```
